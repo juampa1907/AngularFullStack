@@ -1,0 +1,45 @@
+<div class="form-wrapper">
+  <mat-card class="form-card">
+    <mat-card-title>Nuevo Cliente</mat-card-title>
+
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+
+      <mat-form-field appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName">
+        <mat-error *ngIf="customerForm.get('firstName')?.hasError('required')">
+          El nombre es requerido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName">
+        <mat-error *ngIf="customerForm.get('lastName')?.hasError('required')">
+          El apellido es requerido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email">
+        <mat-error *ngIf="customerForm.get('email')?.hasError('required')">
+          El email es requerido
+        </mat-error>
+        <mat-error *ngIf="customerForm.get('email')?.hasError('email')">
+          El email no es válido
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-stroked-button type="button" routerLink="/customers">
+          Cancelar
+        </button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="customerForm.invalid">
+          Guardar
+        </button>
+      </div>
+
+    </form>
+  </mat-card>
+</div>
